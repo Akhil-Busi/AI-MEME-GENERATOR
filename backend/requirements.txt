@@ -1,0 +1,10 @@
+Flask
+Flask-Cors
+sentence-transformers
+numpy
+torch
+# ---- ADD THESE NEW LIBRARIES ----
+ultralytics
+transformers
+Pillow
+Groq

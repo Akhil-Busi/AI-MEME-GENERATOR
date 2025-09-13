@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Meme Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 2rem;
+      background: #f9f9f9;
+    }
+    h1 {
+      color: #333;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+    }
+    .meme-result {
+      margin-top: 2rem;
+    }
+    img {
+      max-width: 400px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    async function findMeme() {
+      const query = document.getElementById("query").value;
+      if (!query) {
+        alert("Please enter a concept!");
+        return;
+      }
+
+      // Call Flask backend
+      const response = await fetch("http://127.0.0.1:5000/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query })
+      });
+
+      const data = await response.json();
+      const resultDiv = document.getElementById("result");
+
+      if (data.template) {
+        resultDiv.innerHTML = `
+          <h2>${data.template.name}</h2>
+          <p>${data.template.description}</p>
+          <img src="http://127.0.0.1:5000/${data.template.file}" alt="${data.template.name}">
+        `;
+      } else {
+        resultDiv.innerHTML = "<p>No match found 😢</p>";
+      }
+    }
+  </script>
+</body>
+</html>
