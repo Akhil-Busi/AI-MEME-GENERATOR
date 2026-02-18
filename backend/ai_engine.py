@@ -18,7 +18,7 @@ captioner = pipeline("image-to-text", model="Salesforce/blip-image-captioning-la
 
 # --- SECURELY CONFIGURE GEMINI API ---
 try:
-    GOOGLE_API_KEY = "AIzaSyC_0t-qvt8Lu2G7dCMGg2fsZmueEeg3Z50"
+    GOOGLE_API_KEY = ""
     if not GOOGLE_API_KEY:
         print("\n--- WARNING: GOOGLE_API_KEY environment variable not found. ---")
     genai.configure(api_key=GOOGLE_API_KEY)
